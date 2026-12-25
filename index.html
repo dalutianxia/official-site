@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>大陆天下 · 官方网站</title>
+<style>
+:root{--bg:#0b1220;--panel:#111c2c;--line:#29394e;--text:#e9edf4;--muted:#91a2b8;--gold:#d7b56e;--gold2:#e7ca8d;--green:#83c9a5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.7 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:var(--gold2);text-decoration:none}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:10;background:#0d1727;border-bottom:1px solid var(--line)}
+.nav{height:64px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;letter-spacing:1px}
+.seal{width:34px;height:34px;border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-family:serif;font-size:20px}
+.navlinks{display:flex;gap:16px;font-size:12px;color:var(--muted)}
+.hero{padding:64px 0 40px}
+.hero h1{font-size:34px;margin:0 0 10px;font-family:Georgia,"Noto Serif SC",serif;letter-spacing:1px}
+.hero p{color:var(--muted);max-width:680px;margin:0}
+.section{padding:26px 0}
+.section h2{font-size:20px;margin:0 0 16px;font-family:Georgia,"Noto Serif SC",serif;color:var(--gold2)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.grid{display:grid;gap:14px}
+.links{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.linkcard{display:block;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;transition:.15s}
+.linkcard:hover{border-color:var(--gold)}
+.linkcard h3{margin:0 0 6px;font-size:16px}
+.linkcard p{margin:0;color:var(--muted);font-size:12px}
+.tag{display:inline-block;margin-top:10px;font-size:11px;border:1px solid #376c58;color:var(--green);border-radius:20px;padding:2px 9px}
+.item{padding:14px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.item .date{font-size:11px;color:var(--gold)}
+.item h3{margin:4px 0 4px;font-size:15px}
+.item p{margin:0;color:var(--muted);font-size:13px}
+.item ul{margin:6px 0 0;padding-left:18px;color:var(--muted);font-size:13px}
+footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 0;color:#62748c;font-size:12px}
+@media(max-width:600px){
+ .navlinks{display:none}
+ .hero{padding:42px 0 26px}
+ .hero h1{font-size:26px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="brand"><div class="seal">陆</div><span id="brandName"></span></div>
+    <nav class="navlinks">
+      <a href="#about">介绍</a>
+      <a href="#links">入口</a>
+      <a href="#notices">公告资讯</a>
+      <a href="#changelog">更新日志</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1 id="siteTitle"></h1>
+    <p id="siteSubtitle"></p>
+  </section>
+
+  <section class="section" id="about">
+    <h2>关于我们</h2>
+    <div class="panel"><p id="aboutText" style="margin:0;color:var(--muted)"></p></div>
+  </section>
+
+  <section class="section" id="links">
+    <h2>项目入口</h2>
+    <div class="grid links" id="linkList"></div>
+  </section>
+
+  <section class="section" id="notices">
+    <h2>最新公告与资讯</h2>
+    <div class="panel" id="noticeList"></div>
+  </section>
+
+  <section class="section" id="changelog">
+    <h2>更新日志</h2>
+    <div class="panel" id="changelogList"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><span id="footerText"></span></div>
+</footer>
+
+<script>
+const siteData = {
+  name: "大陆天下",
+  seal: "陆",
+  title: "大陆天下 · 官方网站",
+  subtitle: "记录世界，发布资讯。这里是大陆天下及《列国纪事》等项目的官方站点。",
+  about: "大陆天下是一个持续建设中的虚构世界观与作品发布站点。《列国纪事》是我们的核心项目，用于管理国家档案、世界地图、历史时间线与后续的聊天、国家内部面板等系统。官方网站会同步发布项目公告、版本更新与入口导航。",
+  links: [
+    {
+      title: "列国纪事",
+      desc: "粉丝大陆世界观管理与资料平台",
+      url: "https://lieguo-chronicles.vercel.app",
+      tag: "已上线"
+    }
+  ],
+  notices: [
+    {
+      date: "2026-12-25",
+      title: "官方网站正式上线",
+      text: "大陆天下官方网站启用，后续公告、资讯和项目入口都会集中在这里发布。"
+    },
+    {
+      date: "2026-12-25",
+      title: "《列国纪事 1.0》上线运行",
+      text: "现已支持管理员登录、国家档案管理、世界地图绘制、历史事件时间线与多设备云端同步。"
+    }
+  ],
+  changelog: [
+    {
+      version: "官网 v1.0",
+      date: "2026-12-25",
+      items: ["建立官方网站首页", "增加项目入口、公告资讯与更新日志"]
+    },
+    {
+      version: "列国纪事 v1.0",
+      date: "2026-12-25",
+      items: ["国家档案管理", "世界地图与 SVG 领土绘制", "历史事件时间线", "管理员登录与权限"]
+    }
+  ]
+};
+
+document.getElementById("brandName").textContent = siteData.name;
+document.querySelector(".seal").textContent = siteData.seal;
+document.getElementById("siteTitle").textContent = siteData.title;
+document.getElementById("siteSubtitle").textContent = siteData.subtitle;
+document.getElementById("aboutText").textContent = siteData.about;
+document.getElementById("footerText").textContent = "© " + new Date().getFullYear() + " " + siteData.name + " · 官方网站";
+
+document.getElementById("linkList").innerHTML = siteData.links.map(l => `
+  <a class="linkcard" href="${l.url}" target="_blank" rel="noopener">
+    <h3>${l.title}</h3>
+    <p>${l.desc}</p>
+    ${l.tag ? `<span class="tag">${l.tag}</span>` : ""}
+  </a>
+`).join("");
+
+document.getElementById("noticeList").innerHTML = siteData.notices.map(n => `
+  <div class="item">
+    <div class="date">${n.date}</div>
+    <h3>${n.title}</h3>
+    <p>${n.text}</p>
+  </div>
+`).join("");
+
+document.getElementById("changelogList").innerHTML = siteData.changelog.map(c => `
+  <div class="item">
+    <div class="date">${c.date}</div>
+    <h3>${c.version}</h3>
+    <ul>${c.items.map(i => `<li>${i}</li>`).join("")}</ul>
+  </div>
+`).join("");
+</script>
+</body>
+</html>
