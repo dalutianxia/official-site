@@ -45,12 +45,13 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 0;color:#62
 <body>
 <header>
   <div class="wrap nav">
-    <div class="brand"><div class="seal">陆</div><span id="brandName"></span></div>
+    <div class="brand"><div class="seal" id="brandSeal"></div><span id="brandName"></span></div>
     <nav class="navlinks">
       <a href="#about">介绍</a>
       <a href="#links">入口</a>
       <a href="#notices">公告资讯</a>
       <a href="#changelog">更新日志</a>
+      <a href="#team">团队</a>
     </nav>
   </div>
 </header>
@@ -79,6 +80,11 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 0;color:#62
   <section class="section" id="changelog">
     <h2>更新日志</h2>
     <div class="panel" id="changelogList"></div>
+  </section>
+
+  <section class="section" id="team">
+    <h2>制作与协作团队</h2>
+    <div class="grid links" id="teamList"></div>
   </section>
 </main>
 
@@ -124,9 +130,9 @@ const siteData = {
       date: "2026-12-27",
       items: [
         "新增城市系统：野村/小村/小镇/县城/郡城/都城/大都，首都标记",
-        "城市城防替代国家城防，守城推演自动读取首都/城市城防",
+        "城市城防替代国家城防，守城推演可选防守城市",
         "新增规则版战争推演：科技、兵力、粮草、训练、行军距离、兵种、城墙",
-        "国家面板公开卡片显示科技等级、首都城市、首都城防",
+        "国家面板公开卡片显示科技等级、首都城市、首都城防、条约与冲突摘要",
         "国家内部面板增加城市、冲突、条约/国际组织摘要",
         "全量 JSON 备份扩展至城市、条约、军事冲突"
       ]
@@ -141,11 +147,17 @@ const siteData = {
       date: "2026-12-25",
       items: ["国家档案管理", "世界地图与 SVG 领土绘制", "历史事件时间线", "管理员登录与权限"]
     }
+  ],
+  team: [
+    { name: "项目创立者", role: "最终决策、世界观设定、方向批准" },
+    { name: "DeepSeek", role: "主要开发：网站建设、代码实现、系统设计与研究" },
+    { name: "ChatGPT", role: "辅助研究与评审：架构、功能设计、技术风险分析" },
+    { name: "豆包", role: "辅助研究与评审：独立设计建议、功能创新、可行性分析" }
   ]
 };
 
 document.getElementById("brandName").textContent = siteData.name;
-document.querySelector(".seal").textContent = siteData.seal;
+document.getElementById("brandSeal").textContent = siteData.seal;
 document.getElementById("siteTitle").textContent = siteData.title;
 document.getElementById("siteSubtitle").textContent = siteData.subtitle;
 document.getElementById("aboutText").textContent = siteData.about;
@@ -172,6 +184,13 @@ document.getElementById("changelogList").innerHTML = siteData.changelog.map(c =>
     <div class="date">${c.date}</div>
     <h3>${c.version}</h3>
     <ul>${c.items.map(i => `<li>${i}</li>`).join("")}</ul>
+  </div>
+`).join("");
+
+document.getElementById("teamList").innerHTML = siteData.team.map(t => `
+  <div class="linkcard">
+    <h3>${t.name}</h3>
+    <p>${t.role}</p>
   </div>
 `).join("");
 </script>
